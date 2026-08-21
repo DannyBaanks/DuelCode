@@ -1,0 +1,5 @@
+# Interruption es QUICK: resuelve antes que Vigilance aunque se ponga primero.
+# El orden de puesta manda en todo, salvo cuando hay prioridad.
+SET Interruption ON SIGNAL:x DO Ascension quick
+SET Vigilance    ON SIGNAL:x DO Ascension normal
+ACTIVATE Proclamation x

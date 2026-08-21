@@ -1,0 +1,14 @@
+# Un bucle sin ninguna instruccion de salto.
+# La trampa continua se re-arma y el ciclo de eventos hace el resto.
+# Para sola cuando el contador llega a cero: Descent emite COUNTER_EMPTY
+# y nadie escucha ese evento.
+ACTIVATE MagicalCitadel a
+ACTIVATE Ascension a
+ACTIVATE Ascension a
+ACTIVATE Ascension a
+
+SET Vigilance ON SIGNAL:loop      DO Descent a
+SET Vigilance ON COUNTER_DROP:a   DO Proclamation loop
+SET Vigilance ON COUNTER_DROP:a   DO Revelation a
+
+ACTIVATE Proclamation loop

@@ -1,0 +1,4 @@
+# Sintaxis perfecta. Programa invalido.
+# Polymerization necesita sus dos objetivos EN EL CAMPO, y aqui esta vacio.
+# El parser acepta esta linea; la maquina la rechaza con ILLEGAL_TARGET.
+ACTIVATE Polymerization a b fusion

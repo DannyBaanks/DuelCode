@@ -1,0 +1,6 @@
+# La cadena: el atacante muere ANTES de que su ataque se aplique.
+# El mago sobrevive no por ser fuerte, sino por el orden de resolucion.
+SUMMON dragon 3000
+SUMMON mago 1500
+SET MirrorForce ON ATTACK
+ATTACK dragon mago
