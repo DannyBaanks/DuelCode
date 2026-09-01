@@ -148,7 +148,9 @@ class Duel:
         self.modo: str = "NORMAL"
         self.activaciones: dict[str, int] = {}   # cuantas veces se uso cada carta
         self.pasos = 0
-        self.max_pasos = max_pasos
+        if max_pasos < 0:
+            raise ValueError("max_pasos no puede ser negativo")
+        self.max_pasos = min(max_pasos, self.MAX_PASOS)
         self.terminado_por_limite = False
         self._uid = 0
 
@@ -209,7 +211,7 @@ class Duel:
             candidatas.sort(key=lambda c: c.familia == Familia.QUICK)
             for trampa in candidatas:
                 if any(e.carta.uid == trampa.uid for e in self.cadena):
-                    continue                      # INV-002: no responderse a si misma
+                    continue                      # INV-002: una carta aparece una vez por cadena
                 profundidad = len(self.cadena)
                 if profundidad >= self.MAX_PROFUNDIDAD:
                     raise Violacion(
@@ -227,12 +229,12 @@ class Duel:
 
         while self.cadena:
             eslabon = self.cadena.pop()
-            self.pasos += 1
-            if self.pasos > self.max_pasos:
+            if self.pasos >= self.max_pasos:
                 self.terminado_por_limite = True
                 self.cadena.clear()
                 self._log(f"  LIMITE de {self.max_pasos} pasos alcanzado")
                 return
+            self.pasos += 1
             self._log(f"resuelve {eslabon.carta.nombre}")
             ejecutar_efecto(self, eslabon.carta, eslabon.evento)
             self._despues_de_resolver(eslabon.carta)
@@ -253,7 +255,7 @@ class Duel:
     def procesar(self) -> None:
         """Vacia la cola de eventos, construyendo y resolviendo una cadena cada vez."""
         while self.pendientes:
-            if self.pasos > self.max_pasos:
+            if self.pasos >= self.max_pasos:
                 self.terminado_por_limite = True
                 return
             evento = self.pendientes.popleft()
@@ -274,6 +276,10 @@ class Duel:
 
     def set_carta(self, carta: Carta) -> None:
         from invariants import comprobar_activacion
+        if carta.familia not in (Familia.TRAP, Familia.CONTINUOUS_TRAP, Familia.QUICK):
+            raise Violacion(
+                "ILLEGAL_EFFECT",
+                f"SET solo admite trampas; {carta.nombre} es {carta.familia.value}")
         comprobar_activacion(self, carta.nombre)
         carta.boca_abajo = True
         carta.uid = self._nuevo_uid()
@@ -297,6 +303,7 @@ class Duel:
     def atacar(self, atacante: str, objetivo: str) -> None:
         from invariants import comprobar_objetivo
         comprobar_objetivo(self, atacante)
+        comprobar_objetivo(self, objetivo)
         self._log(f"ATTACK {atacante} -> {objetivo}")
         self.emitir(Evento("ATTACK", atacante, atacante))
         self.procesar()

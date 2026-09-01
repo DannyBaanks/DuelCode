@@ -61,6 +61,9 @@ def ejecutar_linea(duel: Duel, linea: str) -> None:
                 raise Violacion("ILLEGAL_EFFECT", "ON sin evento detras")
             escucha = args[i + 1]
             args = args[:i] + args[i + 2:]
+        if hace is not None:
+            # Rechaza cartas desconocidas y aridades incorrectas antes de mutar el campo.
+            crear(hace[0], hace[1])
         duel.set_carta(crear(nombre, args, escucha=escucha, hace=hace))
 
     elif verbo == "ATTACK":
@@ -92,7 +95,11 @@ if __name__ == "__main__":
         sys.exit(2)
     texto = Path(sys.argv[1]).read_text(encoding="utf-8")
     entrada = [int(x) for x in sys.argv[2:]]
-    d = ejecutar(texto, entrada=entrada)
+    try:
+        d = ejecutar(texto, entrada=entrada)
+    except Violacion as error:
+        print(error, file=sys.stderr)
+        sys.exit(1)
     print("\n".join(d.traza))
     print("\n--- estado final ---")
     for clave, valor in d.resumen().items():

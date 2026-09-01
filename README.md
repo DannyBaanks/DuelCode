@@ -89,8 +89,10 @@ La semántica la define el comportamiento, no el nombre.
 | `CONTINUOUS_SPELL` | modificador persistente |
 | `FIELD` | modo global; cambia cómo resuelven los demás |
 
-Catorce cartas. Con eso hay memoria, condición, secuencia, bucle, entrada y
-salida; más cartas darían vocabulario, no poder expresivo.
+Quince cartas activables cubren las seis familias activables; `PotOfAvarice`
+es una decimosexta carta `FORBIDDEN` para demostrar el checker. Con eso hay
+memoria, condición, secuencia, bucle, entrada y salida; más cartas darían
+vocabulario, no poder expresivo.
 
 Las seis que Danny propuso conservan su idea pero no su texto oficial:
 `PotOfGreed` lee entrada, `DarkHole` limpia el campo, `MonsterReborn` restaura
@@ -166,7 +168,7 @@ se descubre chocando contra ella.
 | Invariante | Regla |
 |---|---|
 | `INV-001` | nadie se activa más veces de las que su estado permite |
-| `INV-002` | un efecto no se encadena a su propio evento |
+| `INV-002` | una carta no se encadena dos veces en la misma cadena; puede rearmarse para eventos posteriores en la cola |
 | `INV-003` | una cadena no supera 64 eslabones |
 | `INV-004` | un efecto no apunta a algo que no está en el campo |
 | `INV-005` | una carta `FORBIDDEN` nunca se activa |
@@ -176,7 +178,7 @@ Códigos de error: `STATE_INVARIANT_VIOLATION`, `CHAIN_VIOLATION`,
 `ILLEGAL_TARGET`, `ILLEGAL_EFFECT`, `RESOLUTION_CONFLICT`.
 
 ```
-$ python parser.py examples/ilegal.duel
+$ py parser.py examples/ilegal.duel
 [ILLEGAL_TARGET] INV-004: Polymerization necesita a y b en el campo
 ```
 
@@ -250,10 +252,10 @@ esta arquitectura, y es la que está.
 ## Tests
 
 ```
-python -m unittest discover -s tests    # 40 tests
+py -m unittest discover -s tests
 ```
 
-Cubren cartas, efectos, eventos, cadena, resolución, memoria, E/S, errores,
+49 pruebas cubren cartas, efectos, eventos, cadena, resolución, memoria, E/S, errores,
 invariantes, traza, y los programas traducidos.
 
 ## Limitaciones
@@ -267,10 +269,11 @@ Conocidas y sin resolver:
   comparten rama. Se descubrió construyendo la multiplicación, no diseñando.
 - **No hay recursión ni subrutinas.** Las señales son globales: no hay pila de
   llamadas ni ámbitos.
-- **`MAX_PASOS` corta los bucles infinitos.** Cortar no es terminar, y el
+- **`MAX_PASOS` corta los bucles infinitos.** El tope duro es `100_000` pasos;
+  un `max_pasos` mayor se limita a ese valor. Cortar no es terminar, y el
   estado lo declara (`cortado_por_limite`).
 - **Sin comprobación estática.** Todo se descubre en ejecución.
-- **Catorce cartas.** No es Master Duel y no pretende serlo.
+- **Quince cartas activables y una `FORBIDDEN`.** No es Master Duel y no pretende serlo.
 
 ## Estado experimental
 

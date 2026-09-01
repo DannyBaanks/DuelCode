@@ -8,6 +8,7 @@ traduccion. Un fallo en las primeras clases explica los fallos de las ultimas.
 from __future__ import annotations
 
 import sys
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -17,7 +18,7 @@ sys.path.insert(0, str(RAIZ))
 from cards import CATALOGO, crear                     # noqa: E402
 from duelcode import Duel, Estado, Familia, Violacion  # noqa: E402
 from invariants import INVARIANTES                     # noqa: E402
-from parser import ejecutar                            # noqa: E402
+from parser import ejecutar, ejecutar_linea            # noqa: E402
 import testurings                                      # noqa: E402
 
 
@@ -235,10 +236,63 @@ class TestInvariantes(unittest.TestCase):
             correr("SUMMON a 10\nATTACK fantasma a")
         self.assertEqual(ctx.exception.codigo, "ILLEGAL_TARGET")
 
+    def test_attack_requires_an_existing_target(self):
+        with self.assertRaises(Violacion) as ctx:
+            correr("SUMMON a 10\nATTACK a fantasma")
+        self.assertEqual(ctx.exception.codigo, "ILLEGAL_TARGET")
+
+    def test_polymerization_rejects_aliases_before_mutation(self):
+        for args in (("a", "a", "fusion"), ("a", "b", "a")):
+            with self.subTest(args=args):
+                d = Duel()
+                d.summon("a", 100)
+                d.summon("b", 250)
+                with self.assertRaises(Violacion) as ctx:
+                    d.activar(crear("Polymerization", args))
+                self.assertEqual(ctx.exception.codigo, "ILLEGAL_TARGET")
+                self.assertEqual(d.monstruos, {"a": 100, "b": 250})
+
     def test_INV006_dos_campos_en_conflicto(self):
         with self.assertRaises(Violacion) as ctx:
             correr("ACTIVATE Arena SILENT\nACTIVATE Arena NORMAL")
         self.assertEqual(ctx.exception.codigo, "RESOLUTION_CONFLICT")
+
+    def test_do_honors_cardinality(self):
+        with self.assertRaises(Violacion) as ctx:
+            correr("SET Vigilance ON SIGNAL:x DO MonsterReborn\n"
+                   "ACTIVATE Proclamation x\nACTIVATE Proclamation x")
+        self.assertEqual(ctx.exception.codigo, "STATE_INVARIANT_VIOLATION")
+        self.assertEqual(ctx.exception.invariante, "INV-001")
+
+    def test_do_rejects_forbidden_cards(self):
+        with self.assertRaises(Violacion) as ctx:
+            correr("SET Foresight ON SIGNAL:x DO PotOfAvarice\n"
+                   "ACTIVATE Proclamation x")
+        self.assertEqual(ctx.exception.codigo, "STATE_INVARIANT_VIOLATION")
+        self.assertEqual(ctx.exception.invariante, "INV-005")
+
+    def test_do_honors_field_invariant_before_mutation(self):
+        with self.assertRaises(Violacion) as ctx:
+            correr("SET Vigilance ON SIGNAL:x DO Arena NORMAL\n"
+                   "ACTIVATE Arena SILENT\nACTIVATE Proclamation x")
+        self.assertEqual(ctx.exception.codigo, "RESOLUTION_CONFLICT")
+        self.assertEqual(ctx.exception.invariante, "INV-006")
+
+    def test_set_rejects_non_traps_without_mutating_state(self):
+        d = Duel()
+        with self.assertRaises(Violacion) as ctx:
+            d.set_carta(crear("Ascension", ["a"]))
+        self.assertEqual(ctx.exception.codigo, "ILLEGAL_EFFECT")
+        self.assertEqual(d.campo, [])
+        self.assertEqual(d.activaciones, {})
+
+    def test_max_pasos_is_capped_at_the_documented_limit(self):
+        d = Duel(max_pasos=Duel.MAX_PASOS + 1)
+        self.assertEqual(d.max_pasos, Duel.MAX_PASOS)
+        limitado = correr("SET Vigilance ON SIGNAL:x DO Proclamation x\n"
+                          "ACTIVATE Proclamation x", max_pasos=5)
+        self.assertTrue(limitado.terminado_por_limite)
+        self.assertLessEqual(limitado.pasos, limitado.max_pasos)
 
     def test_INV003_cadena_demasiado_profunda(self):
         fuente = "\n".join(
@@ -275,6 +329,24 @@ class TestErrores(unittest.TestCase):
     def test_aridad_incorrecta(self):
         with self.assertRaises(Violacion):
             correr("ACTIVATE Polymerization a b")
+
+    def test_do_malformado_se_rechaza_antes_de_set(self):
+        for linea in ("SET Vigilance ON SIGNAL:x DO CartaQueNoExiste",
+                      "SET Vigilance ON SIGNAL:x DO Polymerization a b"):
+            with self.subTest(linea=linea):
+                d = Duel()
+                with self.assertRaises(Violacion) as ctx:
+                    ejecutar_linea(d, linea)
+                self.assertEqual(ctx.exception.codigo, "ILLEGAL_EFFECT")
+                self.assertEqual(d.campo, [])
+
+    def test_cli_muestra_el_error_de_dominio_sin_traceback(self):
+        resultado = subprocess.run(
+            [sys.executable, str(RAIZ / "parser.py"), str(RAIZ / "examples" / "ilegal.duel")],
+            capture_output=True, text=True, check=False)
+        self.assertEqual(resultado.returncode, 1)
+        self.assertIn("[ILLEGAL_TARGET] INV-004", resultado.stderr)
+        self.assertNotIn("Traceback", resultado.stderr)
 
     def test_verbo_desconocido(self):
         with self.assertRaises(Violacion):

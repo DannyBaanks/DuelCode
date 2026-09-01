@@ -4,7 +4,8 @@ Los nombres son REFERENCIA TEMATICA. La semantica es nuestra y esta definida
 por comportamiento, no por la carta oficial: `PotOfGreed` aqui lee entrada
 porque necesitabamos una primitiva de lectura, no porque robe dos cartas.
 
-Catorce cartas cubren las siete familias. Con eso alcanza para memoria,
+Quince cartas activables cubren las seis familias activables. Hay una carta
+FORBIDDEN adicional para demostrar el checker. Con eso alcanza para memoria,
 condicion, secuencia, bucle, entrada y salida; anadir mas no anadiria poder
 expresivo, solo vocabulario.
 """
@@ -52,6 +53,10 @@ def _ef_monster_reborn(duel: Duel, carta: Carta, ev: Evento) -> None:
 def _ef_polymerization(duel: Duel, carta: Carta, ev: Evento) -> None:
     """Combina dos monstruos en uno. Composicion de estados."""
     a, b, destino = str(carta.args[0]), str(carta.args[1]), str(carta.args[2])
+    if len({a, b, destino}) != 3:
+        raise Violacion("ILLEGAL_TARGET",
+                        "Polymerization requiere dos origenes y un destino distintos",
+                        "INV-004")
     if a not in duel.monstruos or b not in duel.monstruos:
         raise Violacion("ILLEGAL_TARGET",
                         f"Polymerization necesita {a} y {b} en el campo",
@@ -144,7 +149,12 @@ def _ef_handler(duel: Duel, carta: Carta, ev: Evento) -> None:
     if not carta.hace:
         return
     nombre, args = carta.hace
-    interna = Carta(nombre=nombre, familia=CATALOGO[nombre].familia, args=list(args))
+    # crear valida el catalogo y la aridad aun para cartas activadas por DO.
+    interna = crear(nombre, args)
+    from invariants import comprobar_activacion
+    comprobar_activacion(duel, interna.nombre)
+    interna.uid = duel._nuevo_uid()
+    duel.activaciones[interna.nombre] = duel.activaciones.get(interna.nombre, 0) + 1
     duel._log(f"    {carta.nombre} dispara {nombre} {' '.join(map(str, args))}".rstrip())
     ejecutar_efecto(duel, interna, ev)
 

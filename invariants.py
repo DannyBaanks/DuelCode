@@ -25,7 +25,8 @@ from duelcode import Duel, Estado, Familia, Violacion
 INVARIANTES = {
     "INV-001": "Ninguna carta puede activarse mas veces de las que su estado "
                "permite (FORBIDDEN 0 / LIMITED 1 / SEMI_LIMITED 2 / UNLIMITED).",
-    "INV-002": "Un efecto no puede encadenarse a su propio evento.",
+    "INV-002": "Una carta no puede encadenarse dos veces en la misma cadena; "
+               "puede rearmarse para eventos posteriores en la cola.",
     "INV-003": "Una cadena no puede superar 64 eslabones.",
     "INV-004": "Un efecto no puede apuntar a algo que no esta en el campo.",
     "INV-005": "Una carta FORBIDDEN nunca se activa, aunque el programa la escriba.",

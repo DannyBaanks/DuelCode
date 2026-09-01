@@ -41,6 +41,7 @@ descubrio al construir la primera multiplicacion, no al disenar.
 
 from __future__ import annotations
 
+from duelcode import Duel
 from parser import ejecutar
 
 
@@ -107,7 +108,7 @@ def compilar(programa: dict, registros: dict, inicio: str,
     return "\n".join(lineas)
 
 
-def correr(programa, registros, inicio, mostrar=None, max_pasos=200_000):
+def correr(programa, registros, inicio, mostrar=None, max_pasos=Duel.MAX_PASOS):
     fuente = compilar(programa, registros, inicio, mostrar)
     return ejecutar(fuente, max_pasos=max_pasos)
 
