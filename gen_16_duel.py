@@ -150,8 +150,8 @@ def _check_post(fname: str, d):
     elif fname == "007_Descent.duel":
         assert d.contadores.get("x") == 1, f"Descent POST x=1 (2-1), got {d.contadores.get('x')}"
     elif fname == "008_Proclamation.duel":
-        # solo emite señal, no estado
-        pass
+        # debe haber emitido y procesado SIGNAL:inicio
+        assert any("SIGNAL:inicio" in t or "Proclamation" in t for t in d.traza), f"Proclamation POST debe emitir SIGNAL:inicio, traza {d.traza[:5]}"
     elif fname == "009_Revelation.duel":
         assert d.salida == [5], f"Revelation POST salida [5], got {d.salida}"
     elif fname == "010_MirrorForce.duel":
@@ -162,9 +162,12 @@ def _check_post(fname: str, d):
         assert d.contadores.get("a") == 0, f"Vigilance POST a=0, got {d.contadores.get('a')}"
         assert d.salida == [1, 0], f"Vigilance POST salida [1,0], got {d.salida}"
     elif fname == "013_Interruption.duel":
-        # Interruption resuelve antes que Foresight: b antes que a
-        # Verifica que ambos se dispararon pero b está primero en traza
         assert d.contadores.get("a") == 1 and d.contadores.get("b") == 1, f"Interruption POST a=1 b=1, got {d.contadores}"
+        # Verifica orden real en traza: Interruption antes que Foresight pese a orden de puesta
+        traza_str = "\n".join(d.traza)
+        idx_b = traza_str.find("Interruption dispara")
+        idx_a = traza_str.find("Foresight dispara")
+        assert idx_b != -1 and idx_a != -1 and idx_b < idx_a, f"Interruption debe resolver antes que Foresight en traza, b idx {idx_b} a idx {idx_a}"
     elif fname == "014_MagicalCitadel.duel":
         assert d.contadores.get("x") == 0, f"Citadel POST x=0, got {d.contadores.get('x')}"
         assert any(c.nombre == "MagicalCitadel" for c in d.campo), "Citadel debe permanecer en campo"
