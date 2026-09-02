@@ -1,0 +1,109 @@
+# Fibonacci DuelCode — 10 terminos (0 1 1 2 3 5 8 13 21 34)
+# Demuestra eventos, cadena LIFO y bucles Vigilance sin PC
+# Cada termino se emite con Revelation a (contador a)
+# Memoria: contadores a,b,n,c,tmp  (MagicalCitadel)
+# n=9 da 10 iteraciones (off-by-one del JZDEC, ver testurings.py:30)
+ACTIVATE MagicalCitadel a
+ACTIVATE MagicalCitadel b
+ACTIVATE Ascension b
+ACTIVATE MagicalCitadel n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE MagicalCitadel c
+ACTIVATE MagicalCitadel tmp
+# --- LOOP: OUT ---
+SET Vigilance ON SIGNAL:LOOP DO Proclamation CLR_C
+SET Vigilance ON SIGNAL:LOOP DO Revelation a
+# --- CLR_C: JZDEC ---
+SET Vigilance ON SIGNAL:CLR_C DO Descent c t_CLR_C
+SET Vigilance ON COUNTER_DROP:t_CLR_C DO Proclamation CLR_C
+SET Vigilance ON COUNTER_EMPTY:t_CLR_C DO Proclamation COPY_A
+# --- COPY_A: JZDEC ---
+SET Vigilance ON SIGNAL:COPY_A DO Descent a t_COPY_A
+SET Vigilance ON COUNTER_DROP:t_COPY_A DO Proclamation COPY_A_CONT
+SET Vigilance ON COUNTER_EMPTY:t_COPY_A DO Proclamation REST_A
+# --- COPY_A_CONT: INC ---
+SET Vigilance ON SIGNAL:COPY_A_CONT DO Proclamation COPY_A_CONT2
+SET Vigilance ON SIGNAL:COPY_A_CONT DO Ascension c
+# --- COPY_A_CONT2: INC ---
+SET Vigilance ON SIGNAL:COPY_A_CONT2 DO Proclamation COPY_A
+SET Vigilance ON SIGNAL:COPY_A_CONT2 DO Ascension tmp
+# --- REST_A: JZDEC ---
+SET Vigilance ON SIGNAL:REST_A DO Descent tmp t_REST_A
+SET Vigilance ON COUNTER_DROP:t_REST_A DO Proclamation REST_A_CONT
+SET Vigilance ON COUNTER_EMPTY:t_REST_A DO Proclamation COPY_B
+# --- REST_A_CONT: INC ---
+SET Vigilance ON SIGNAL:REST_A_CONT DO Proclamation REST_A
+SET Vigilance ON SIGNAL:REST_A_CONT DO Ascension a
+# --- COPY_B: JZDEC ---
+SET Vigilance ON SIGNAL:COPY_B DO Descent b t_COPY_B
+SET Vigilance ON COUNTER_DROP:t_COPY_B DO Proclamation COPY_B_CONT
+SET Vigilance ON COUNTER_EMPTY:t_COPY_B DO Proclamation REST_B
+# --- COPY_B_CONT: INC ---
+SET Vigilance ON SIGNAL:COPY_B_CONT DO Proclamation COPY_B_CONT2
+SET Vigilance ON SIGNAL:COPY_B_CONT DO Ascension c
+# --- COPY_B_CONT2: INC ---
+SET Vigilance ON SIGNAL:COPY_B_CONT2 DO Proclamation COPY_B
+SET Vigilance ON SIGNAL:COPY_B_CONT2 DO Ascension tmp
+# --- REST_B: JZDEC ---
+SET Vigilance ON SIGNAL:REST_B DO Descent tmp t_REST_B
+SET Vigilance ON COUNTER_DROP:t_REST_B DO Proclamation REST_B_CONT
+SET Vigilance ON COUNTER_EMPTY:t_REST_B DO Proclamation CLR_A
+# --- REST_B_CONT: INC ---
+SET Vigilance ON SIGNAL:REST_B_CONT DO Proclamation REST_B
+SET Vigilance ON SIGNAL:REST_B_CONT DO Ascension b
+# --- CLR_A: JZDEC ---
+SET Vigilance ON SIGNAL:CLR_A DO Descent a t_CLR_A
+SET Vigilance ON COUNTER_DROP:t_CLR_A DO Proclamation CLR_A
+SET Vigilance ON COUNTER_EMPTY:t_CLR_A DO Proclamation COPY_B_TO_A
+# --- COPY_B_TO_A: JZDEC ---
+SET Vigilance ON SIGNAL:COPY_B_TO_A DO Descent b t_COPY_B_TO_A
+SET Vigilance ON COUNTER_DROP:t_COPY_B_TO_A DO Proclamation COPY_B_TO_A_CONT
+SET Vigilance ON COUNTER_EMPTY:t_COPY_B_TO_A DO Proclamation REST_B2
+# --- COPY_B_TO_A_CONT: INC ---
+SET Vigilance ON SIGNAL:COPY_B_TO_A_CONT DO Proclamation COPY_B_TO_A_CONT2
+SET Vigilance ON SIGNAL:COPY_B_TO_A_CONT DO Ascension a
+# --- COPY_B_TO_A_CONT2: INC ---
+SET Vigilance ON SIGNAL:COPY_B_TO_A_CONT2 DO Proclamation COPY_B_TO_A
+SET Vigilance ON SIGNAL:COPY_B_TO_A_CONT2 DO Ascension tmp
+# --- REST_B2: JZDEC ---
+SET Vigilance ON SIGNAL:REST_B2 DO Descent tmp t_REST_B2
+SET Vigilance ON COUNTER_DROP:t_REST_B2 DO Proclamation REST_B2_CONT
+SET Vigilance ON COUNTER_EMPTY:t_REST_B2 DO Proclamation CLR_B
+# --- REST_B2_CONT: INC ---
+SET Vigilance ON SIGNAL:REST_B2_CONT DO Proclamation REST_B2
+SET Vigilance ON SIGNAL:REST_B2_CONT DO Ascension b
+# --- CLR_B: JZDEC ---
+SET Vigilance ON SIGNAL:CLR_B DO Descent b t_CLR_B
+SET Vigilance ON COUNTER_DROP:t_CLR_B DO Proclamation CLR_B
+SET Vigilance ON COUNTER_EMPTY:t_CLR_B DO Proclamation COPY_C_TO_B
+# --- COPY_C_TO_B: JZDEC ---
+SET Vigilance ON SIGNAL:COPY_C_TO_B DO Descent c t_COPY_C_TO_B
+SET Vigilance ON COUNTER_DROP:t_COPY_C_TO_B DO Proclamation COPY_C_TO_B_CONT
+SET Vigilance ON COUNTER_EMPTY:t_COPY_C_TO_B DO Proclamation REST_C
+# --- COPY_C_TO_B_CONT: INC ---
+SET Vigilance ON SIGNAL:COPY_C_TO_B_CONT DO Proclamation COPY_C_TO_B_CONT2
+SET Vigilance ON SIGNAL:COPY_C_TO_B_CONT DO Ascension b
+# --- COPY_C_TO_B_CONT2: INC ---
+SET Vigilance ON SIGNAL:COPY_C_TO_B_CONT2 DO Proclamation COPY_C_TO_B
+SET Vigilance ON SIGNAL:COPY_C_TO_B_CONT2 DO Ascension tmp
+# --- REST_C: JZDEC ---
+SET Vigilance ON SIGNAL:REST_C DO Descent tmp t_REST_C
+SET Vigilance ON COUNTER_DROP:t_REST_C DO Proclamation REST_C_CONT
+SET Vigilance ON COUNTER_EMPTY:t_REST_C DO Proclamation DEC_N
+# --- REST_C_CONT: INC ---
+SET Vigilance ON SIGNAL:REST_C_CONT DO Proclamation REST_C
+SET Vigilance ON SIGNAL:REST_C_CONT DO Ascension c
+# --- DEC_N: JZDEC ---
+SET Vigilance ON SIGNAL:DEC_N DO Descent n t_DEC_N
+SET Vigilance ON COUNTER_DROP:t_DEC_N DO Proclamation LOOP
+SET Vigilance ON COUNTER_EMPTY:t_DEC_N DO Proclamation HALT
+# --- HALT: HALT ---
+ACTIVATE Proclamation LOOP

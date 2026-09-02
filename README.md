@@ -313,6 +313,29 @@ python gen_16_duel.py  # verifica 16 .duel canónicos (15 PASS + 1 FORBIDDEN)
 invariantes, traza, y los programas traducidos. El corpus `corpus/` añade 16 ejemplos
 verificados (uno por carta) que no sustituyen los tests, solo guían el uso.
 
+### Ejemplos funcionales (no maqueta)
+
+Dos programas en `examples/` demuestran cómputo no trivial sin hardcodeo
+(la misma idea que en PokéCode/SpellCode/DotaCode, cada uno en su dominio):
+
+| Ejemplo | Archivo | Qué prueba | Salida |
+|---------|---------|------------|--------|
+| **Fibonacci 10** | `examples/fibonacci.duel` | `MagicalCitadel`/`Ascension`/`Descent`, `Vigilance` (bucle), `Revelation` (salida), cadena LIFO y `COUNTER_DROP/EMPTY` | `0,1,1,2,3,5,8,13,21,34` en `salida` |
+| **FizzBuzz 1..15** | *(pendiente)* | `MOD` vía `J` (restas) + `Vigilance` ramificado | — |
+
+```bash
+python host.py examples/fibonacci.duel
+# -> salida: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]  (7072 pasos)
+
+# Fibonacci usa la misma máquina de contadores que testurings.py:
+# OUT a -> CLR_C -> COPY_A (a->c,tmp) -> REST_A -> COPY_B (b->c,tmp) -> REST_B
+# -> CLR_A -> COPY_B_TO_A (b->a) -> CLR_B -> COPY_C_TO_B (c->b) -> DEC_N -> LOOP/HALT
+# Python solo ensambla Vigilance; la computación la hace el motor de eventos.
+```
+
+> **Nota:** igual que `suma`/`multiplica` de `testurings.py`, `fibonacci.duel` es una
+> máquina de contadores compilada a `Vigilance`. No hay `if` Python en el bucle.
+
 ## Limitaciones
 
 Conocidas y sin resolver:
