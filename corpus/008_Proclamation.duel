@@ -1,0 +1,4 @@
+# 008 Proclamation — SPELL — emite señal
+# PRE: -
+# POST: evento SIGNAL:inicio en cola, luego procesado
+ACTIVATE Proclamation inicio

@@ -1,0 +1,6 @@
+# 004 Polymerization — SPELL — fusiona dos monstruos sumando
+# PRE: a=10 b=20
+# POST: c=30, a/b ya no están
+SUMMON a 10
+SUMMON b 20
+ACTIVATE Polymerization a b c

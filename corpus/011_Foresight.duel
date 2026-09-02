@@ -1,0 +1,5 @@
+# 011 Foresight — TRAP — manejador de un solo uso ON evento DO carta
+# PRE: -
+# POST: al llegar SIGNAL:x se dispara Ascension y=1 (una vez)
+SET Foresight ON SIGNAL:x DO Ascension y
+ACTIVATE Proclamation x

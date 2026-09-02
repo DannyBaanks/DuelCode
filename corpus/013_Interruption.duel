@@ -1,0 +1,6 @@
+# 013 Interruption — QUICK — manejador prioritario
+# PRE: Foresight y Interruption escuchan SIGNAL:x, Foresight puesta primero
+# POST: Interruption resuelve antes pese a orden (ver traza)
+SET Foresight ON SIGNAL:x DO Ascension a
+SET Interruption ON SIGNAL:x DO Ascension b
+ACTIVATE Proclamation x

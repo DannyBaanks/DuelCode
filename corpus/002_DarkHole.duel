@@ -1,0 +1,6 @@
+# 002 DarkHole — SPELL SEMI_LIMITED — limpia monstruos
+# PRE: campo a=10 b=20
+# POST: campo vacío, cementerio=[a,b]
+SUMMON a 10
+SUMMON b 20
+ACTIVATE DarkHole

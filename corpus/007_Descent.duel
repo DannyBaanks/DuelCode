@@ -1,0 +1,7 @@
+# 007 Descent — SPELL — contador -=1 si >0, emite evento
+# PRE: x=2
+# POST: x=1, evento COUNTER_DROP:x
+ACTIVATE MagicalCitadel x
+ACTIVATE Ascension x
+ACTIVATE Ascension x
+ACTIVATE Descent x

@@ -1,0 +1,5 @@
+# 001 PotOfGreed — SPELL LIMITED — lee entrada a contador
+# PRE: entrada=[7]
+# POST: contador x=7, salida=[]
+# Forma mínima: ACTIVATE PotOfGreed <contador>
+ACTIVATE PotOfGreed x

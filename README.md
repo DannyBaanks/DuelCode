@@ -185,13 +185,66 @@ $ py parser.py examples/ilegal.duel
 Esa misma línea es legal si `a` y `b` están invocados. El programa no cambió:
 cambió el estado.
 
-## Ejemplos
+## Ejecución
+
+```bash
+# Motor público (también acepta parser.py)
+python host.py corpus/006_Ascension.duel
+python host.py examples/cuenta_atras.duel
+python host.py --list
+# Lista las 16 cartas
+python parser.py examples/cadena.duel        # compatible
+```
+
+### Corpus canónico `corpus/` — 1 carta → 1 ejemplo visible
+
+`corpus/` = **canonical card examples**. Cada archivo:
+
+- corresponde a **exactamente una carta**;
+- muestra la **forma mínima válida** de usarla;
+- sirve como **referencia para humanos y LLMs**;
+- puede **ejecutarse directamente** con el host (`python host.py corpus/006_Ascension.duel`);
+- **NO sustituye** los tests semánticos.
+
+> $$ \boxed{ \text{1 carta} \rightarrow \text{1 ejemplo canónico visible} } $$
+
+Para cartas complejas el ejemplo es una *flashcard ejecutable* con contexto:
+
+```duel
+# PRE: contador x=0
+# POST: x=1
+ACTIVATE MagicalCitadel x
+ACTIVATE Ascension x
+```
+
+```duel
+# demonstrate Vigilance loop — cuenta atrás 2..0
+SET Vigilance ON SIGNAL:loop DO Descent a
+SET Vigilance ON COUNTER_DROP:a DO Proclamation loop
+ACTIVATE Proclamation loop
+```
+
+Separación limpia:
+
+| Carpeta/archivo | Rol |
+|---|---|
+| `corpus/` | **cómo se usa** |
+| `tests/` | **cómo sabemos que funciona** |
+| `README` | **qué significa** |
+| `host.py` + `parser.py` + `duelcode.py` | **cómo se ejecuta** |
+
+Con 16 cartas, esto evita que el siguiente humano o LLM tenga que adivinar la forma correcta.
+
+### Ejemplos integrados
 
 ```
 python parser.py examples/cadena.duel        # resolución y contexto
 python parser.py examples/cuenta_atras.duel  # bucle sin salto → 2, 1, 0
 python parser.py examples/prioridad.duel     # QUICK se salta el orden
 python parser.py examples/ilegal.duel        # válido pero ilegal
+# Corpus por carta
+python host.py corpus/010_MirrorForce.duel
+for f in corpus/*.duel; do python host.py "$f" > /dev/null && echo "$f OK"; done
 ```
 
 ## TESTURINGS
@@ -253,10 +306,12 @@ esta arquitectura, y es la que está.
 
 ```
 py -m unittest discover -s tests
+python gen_16_duel.py  # verifica 16 .duel canónicos (15 PASS + 1 FORBIDDEN)
 ```
 
 49 pruebas cubren cartas, efectos, eventos, cadena, resolución, memoria, E/S, errores,
-invariantes, traza, y los programas traducidos.
+invariantes, traza, y los programas traducidos. El corpus `corpus/` añade 16 ejemplos
+verificados (uno por carta) que no sustituyen los tests, solo guían el uso.
 
 ## Limitaciones
 

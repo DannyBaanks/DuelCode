@@ -1,0 +1,10 @@
+# 009 Revelation — SPELL — escribe contador en salida
+# PRE: x=5
+# POST: salida=[5]
+ACTIVATE MagicalCitadel x
+ACTIVATE Ascension x
+ACTIVATE Ascension x
+ACTIVATE Ascension x
+ACTIVATE Ascension x
+ACTIVATE Ascension x
+ACTIVATE Revelation x

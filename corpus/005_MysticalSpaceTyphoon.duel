@@ -1,0 +1,5 @@
+# 005 MysticalSpaceTyphoon — SPELL — destruye trampa puesta
+# PRE: Vigilance escuchando SIGNAL:x
+# POST: campo sin Vigilance
+SET Vigilance ON SIGNAL:x DO Ascension y
+ACTIVATE MysticalSpaceTyphoon Vigilance

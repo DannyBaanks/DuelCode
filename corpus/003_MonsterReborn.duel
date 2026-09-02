@@ -1,0 +1,6 @@
+# 003 MonsterReborn — SPELL LIMITED — restaura último monstruo
+# PRE: DarkHole destruyó a=10
+# POST: campo a=10
+SUMMON a 10
+ACTIVATE DarkHole
+ACTIVATE MonsterReborn

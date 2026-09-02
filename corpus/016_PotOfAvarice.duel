@@ -1,0 +1,4 @@
+# 016 PotOfAvarice — SPELL FORBIDDEN — nunca se activa (INV-005)
+# Este programa DEBE fallar con STATE_INVARIANT_VIOLATION
+# Sirve como referencia de carta prohibida
+ACTIVATE PotOfAvarice

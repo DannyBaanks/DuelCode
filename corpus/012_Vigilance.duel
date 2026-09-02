@@ -1,0 +1,11 @@
+# 012 Vigilance — CONTINUOUS_TRAP — manejador persistente (bucle)
+# PRE: -
+# POST: cada SIGNAL:loop dispara Descent+Revelation hasta COUNTER_EMPTY
+# Cuenta atrás 2..0 sin salto
+ACTIVATE MagicalCitadel a
+ACTIVATE Ascension a
+ACTIVATE Ascension a
+SET Vigilance ON SIGNAL:loop DO Descent a
+SET Vigilance ON COUNTER_DROP:a DO Proclamation loop
+SET Vigilance ON COUNTER_DROP:a DO Revelation a
+ACTIVATE Proclamation loop

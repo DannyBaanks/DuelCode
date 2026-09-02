@@ -1,0 +1,7 @@
+# 015 Arena — FIELD — fija modo global SILENT (suprime salida)
+# PRE: x=1, modo NORMAL
+# POST: modo SILENT, Revelation no emite (salida []), solo una carta de campo activa
+ACTIVATE MagicalCitadel x
+ACTIVATE Ascension x
+ACTIVATE Arena SILENT
+ACTIVATE Revelation x

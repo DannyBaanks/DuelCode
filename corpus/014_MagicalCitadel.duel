@@ -1,0 +1,4 @@
+# 014 MagicalCitadel — CONTINUOUS_SPELL — declara contador en cero
+# PRE: -
+# POST: contador x=0 existe, campo contiene MagicalCitadel
+ACTIVATE MagicalCitadel x

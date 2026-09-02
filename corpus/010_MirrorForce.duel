@@ -1,0 +1,7 @@
+# 010 MirrorForce — TRAP LIMITED — ante ATTACK destruye atacante
+# PRE: dragon=3000 mago=1500, MirrorForce ON ATTACK
+# POST: dragon destruido, mago sobrevive
+SUMMON dragon 3000
+SUMMON mago 1500
+SET MirrorForce ON ATTACK
+ATTACK dragon mago
