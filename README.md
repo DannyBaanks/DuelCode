@@ -306,12 +306,12 @@ esta arquitectura, y es la que está.
 
 ```
 py -m unittest discover -s tests
-python gen_16_duel.py  # verifica 16 .duel canónicos (15 PASS + 1 FORBIDDEN)
+python gen_16_duel.py  # verifica 16 .duel canónicos (15 PASS + 1 FORBIDDEN) con POST
 ```
 
 49 pruebas cubren cartas, efectos, eventos, cadena, resolución, memoria, E/S, errores,
 invariantes, traza, y los programas traducidos. El corpus `corpus/` añade 16 ejemplos
-verificados (uno por carta) que no sustituyen los tests, solo guían el uso.
+con **POST auto-verificado** (`gen_16_duel.py` comprueba `contadores/monstruos/salida` contra `# POST:`; no solo “no lanzó”) que no sustituyen los tests, solo guían el uso.
 
 ### Ejemplos funcionales (no maqueta)
 

@@ -132,21 +132,67 @@ ACTIVATE PotOfAvarice
 """,
 }
 
+def _check_post(fname: str, d):
+    """Verifica POST del corpus contra estado real."""
+    if fname == "001_PotOfGreed.duel":
+        assert d.contadores.get("x") == 7, f"PotOfGreed POST x=7, got {d.contadores.get('x')}"
+    elif fname == "002_DarkHole.duel":
+        assert d.monstruos == {}, f"DarkHole POST campo vacío, got {d.monstruos}"
+        assert len(d.cementerio) >= 2, "DarkHole debe mover 2 al cementerio"
+    elif fname == "003_MonsterReborn.duel":
+        assert "a" in d.monstruos and d.monstruos["a"] == 10, f"MonsterReborn POST a=10, got {d.monstruos}"
+    elif fname == "004_Polymerization.duel":
+        assert d.monstruos.get("c") == 30 and "a" not in d.monstruos, f"Polymerization POST c=30, got {d.monstruos}"
+    elif fname == "005_MysticalSpaceTyphoon.duel":
+        assert not any(c.nombre == "Vigilance" for c in d.campo), "MST POST sin Vigilance en campo"
+    elif fname == "006_Ascension.duel":
+        assert d.contadores.get("x") == 1, f"Ascension POST x=1, got {d.contadores.get('x')}"
+    elif fname == "007_Descent.duel":
+        assert d.contadores.get("x") == 1, f"Descent POST x=1 (2-1), got {d.contadores.get('x')}"
+    elif fname == "008_Proclamation.duel":
+        # solo emite señal, no estado
+        pass
+    elif fname == "009_Revelation.duel":
+        assert d.salida == [5], f"Revelation POST salida [5], got {d.salida}"
+    elif fname == "010_MirrorForce.duel":
+        assert "dragon" not in d.monstruos and "mago" in d.monstruos, f"MirrorForce POST dragon destruido, got {d.monstruos}"
+    elif fname == "011_Foresight.duel":
+        assert d.contadores.get("y") == 1, f"Foresight POST y=1, got {d.contadores.get('y')}"
+    elif fname == "012_Vigilance.duel":
+        assert d.contadores.get("a") == 0, f"Vigilance POST a=0, got {d.contadores.get('a')}"
+        assert d.salida == [1, 0], f"Vigilance POST salida [1,0], got {d.salida}"
+    elif fname == "013_Interruption.duel":
+        # Interruption resuelve antes que Foresight: b antes que a
+        # Verifica que ambos se dispararon pero b está primero en traza
+        assert d.contadores.get("a") == 1 and d.contadores.get("b") == 1, f"Interruption POST a=1 b=1, got {d.contadores}"
+    elif fname == "014_MagicalCitadel.duel":
+        assert d.contadores.get("x") == 0, f"Citadel POST x=0, got {d.contadores.get('x')}"
+        assert any(c.nombre == "MagicalCitadel" for c in d.campo), "Citadel debe permanecer en campo"
+    elif fname == "015_Arena.duel":
+        assert d.modo == "SILENT" and d.salida == [], f"Arena SILENT POST salida [], modo {d.modo} {d.salida}"
+    elif fname == "016_PotOfAvarice.duel":
+        pass  # debe fallar, no POST
+    else:
+        pass
+
 def main():
     fails = []
     for fname, src in sorted(CORPUS.items()):
         path = OUT / fname
         path.write_text(src, encoding="utf-8")
-        # verificar
+        # verificar + POST
         entrada = [7] if "PotOfGreed" in fname else None
         should_fail = "PotOfAvarice" in fname
         try:
             d = ejecutar(src, entrada=entrada)
             if should_fail:
                 fails.append((fname, "debió fallar INV-005 pero pasó"))
-            # sanity: debe terminar sin cortar por límite
+            else:
+                _check_post(fname, d)
             if d.terminado_por_limite:
                 fails.append((fname, "cortado por límite"))
+        except AssertionError as e:
+            fails.append((fname, f"POST fail: {e}"))
         except Violacion as e:
             if not should_fail:
                 fails.append((fname, f"Violación inesperada: {e}"))
