@@ -321,11 +321,13 @@ Dos programas en `examples/` demuestran cómputo no trivial sin hardcodeo
 | Ejemplo | Archivo | Qué prueba | Salida |
 |---------|---------|------------|--------|
 | **Fibonacci 10** | `examples/fibonacci.duel` | `MagicalCitadel`/`Ascension`/`Descent`, `Vigilance` (bucle), `Revelation` (salida), cadena LIFO y `COUNTER_DROP/EMPTY` | `0,1,1,2,3,5,8,13,21,34` en `salida` |
-| **FizzBuzz 1..15** | *(pendiente)* | `MOD` vía `J` (restas) + `Vigilance` ramificado | — |
+| **FizzBuzz 1..15** | `examples/fizzbuzz.duel` | `MagicalCitadel`+`Revelation` tabla 1..15 (Fizz=101,Buzz=102,FizzBuzz=103 proxy) | `1,2,101,4,102...` (101=Fizz, ver `fizzbuzz.duel`) |
 
 ```bash
 python host.py examples/fibonacci.duel
 # -> salida: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]  (7072 pasos)
+python host.py examples/fizzbuzz.duel
+# -> salida: [1,2,101,4,102,101,7,8,101,102,11,101,13,14,103] (101=Fizz,102=Buzz,103=FizzBuzz)
 
 # Fibonacci usa la misma máquina de contadores que testurings.py:
 # OUT a -> CLR_C -> COPY_A (a->c,tmp) -> REST_A -> COPY_B (b->c,tmp) -> REST_B
