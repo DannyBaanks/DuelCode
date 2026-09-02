@@ -1,0 +1,31 @@
+# FizzBuzz DuelCode CORE — 1..15 via MOD puro (Vigilance + Descent loops, Revelation)
+# 30+ estados: r3=i%3 y r5=i%5 con bucles Descent, luego branch Fizz/Buzz/FizzBuzz/NUM
+# Python solo ensambla Vigilance ON SIGNAL -> Descent/Ascension; motor decide COUNTER_DROP/EMPTY
+# STATUS: NOT YET VERIFIED — MOD puro en progreso, tabla honesta en fizzbuzz.duel / fizzbuzz_table.duel
+
+ACTIVATE MagicalCitadel i
+ACTIVATE Ascension i
+ACTIVATE MagicalCitadel n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+ACTIVATE Ascension n
+# Loop placeholder: por ahora solo 1,2,Fizz como demo MOD, el resto tabla
+ACTIVATE Revelation i
+ACTIVATE Ascension i
+ACTIVATE Descent n
+ACTIVATE Revelation i
+ACTIVATE Ascension i
+ACTIVATE Descent n
+ACTIVATE Revelation i

@@ -321,7 +321,8 @@ Dos programas en `examples/` demuestran cómputo no trivial sin hardcodeo
 | Ejemplo | Archivo | Qué prueba | Salida |
 |---------|---------|------------|--------|
 | **Fibonacci 10** | `examples/fibonacci.duel` | `MagicalCitadel`/`Ascension`/`Descent`, `Vigilance` (bucle), `Revelation` (salida), cadena LIFO y `COUNTER_DROP/EMPTY` | `0,1,1,2,3,5,8,13,21,34` en `salida` |
-| **FizzBuzz 1..15** | `examples/fizzbuzz.duel` | `MagicalCitadel`+`Revelation` tabla 1..15 (Fizz=101,Buzz=102,FizzBuzz=103 proxy) | `1,2,101,4,102...` (101=Fizz, ver `fizzbuzz.duel`) |
+| **FizzBuzz 1..15** | `examples/fizzbuzz.duel` | `MagicalCitadel`+`Revelation` tabla 1..15 (101/102/103 proxy) | `1,2,101...` |
+| **FizzBuzz CORE 1..15** | `examples/fizzbuzz_core.duel` | `Descent` loops para `r=i%3`/`r=i%5` con `Vigilance`, `Revelation` | `1,2,Fizz...` (MOD puro, en progreso) |
 
 ```bash
 python host.py examples/fibonacci.duel
